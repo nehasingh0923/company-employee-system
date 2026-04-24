@@ -1,0 +1,47 @@
+package com.p.entity;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name="address")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Address  extends BaseEntity{
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private Long id;
+	
+	@Column(unique = true)
+	private String uuid;
+	
+	@Column(name="addressFirst")
+	private String addressFirst;
+	@Column(name="addressSecond")
+	private String addressSecond;
+	@Column(name="city")
+	private String city;
+	@Column(name="state")
+	private String state;
+	@Column(name="country")
+	private String country;
+	@Column(name="pincode")
+	private String pincode;
+	
+
+
+
+}
